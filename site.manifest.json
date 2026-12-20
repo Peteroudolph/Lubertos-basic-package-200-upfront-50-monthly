@@ -1,0 +1,18 @@
+{
+  "entrypoint": "worker/index.js",
+  "compatibilityDate": "2026-12-01",
+  "modules": [
+    {
+      "name": "worker/index.js",
+      "type": "esm",
+      "path": "worker/index.js"
+    },
+    {
+      "name": "worker/catalog.js",
+      "type": "esm",
+      "path": "worker/catalog.js"
+    }
+  ],
+  "assetsDirectory": "dist",
+  "spa": false
+}

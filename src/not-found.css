@@ -1,0 +1,156 @@
+@import './style.css';
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin-full-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 404 page */
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.not-found-page main {
+  display: flex;
+  flex: 1;
+}
+
+.not-found-page .not-found-hero {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+}
+
+.not-found__title {
+  max-width: 11ch;
+}
+
+.not-found__lead {
+  max-width: 470px;
+}
+
+.not-found__links {
+  max-width: 540px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.not-found__links p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: var(--leading-small);
+}
+
+.not-found__links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.not-found__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(29, 20, 16, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.72);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.not-found__links a:hover {
+  border-color: var(--red);
+  background: var(--paper);
+  color: var(--red-dark);
+}
+
+.not-found__stamp {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: clamp(148px, 36%, 190px);
+  padding: 14px 18px 15px;
+  border: 1px solid rgba(29, 20, 16, 0.1);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.not-found__stamp::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-bottom: 7px;
+  border-radius: 999px;
+  background: var(--red);
+}
+
+.not-found__stamp-num {
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.not-found__stamp-text {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .not-found__stamp {
+    bottom: 16px;
+    min-width: 140px;
+    padding: 12px 15px 13px;
+    border-radius: var(--radius-sm);
+  }
+
+  .not-found__stamp-num {
+    font-size: 26px;
+  }
+
+  .not-found__links {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+}

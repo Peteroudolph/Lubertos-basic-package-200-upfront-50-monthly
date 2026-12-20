@@ -1,0 +1,21 @@
+node_modules
+dist
+.wrangler
+.DS_Store
+*.log
+
+# Local environment files. Never commit real secret values.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+
+# Local QA screenshots
+/audit/
+/live-preview.png

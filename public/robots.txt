@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /staff/
+Disallow: /api/
+Disallow: /404
+
+Sitemap: https://www.lubertosbakery.com/sitemap.xml

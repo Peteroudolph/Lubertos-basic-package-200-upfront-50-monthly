@@ -1,0 +1,561 @@
+<!doctype html>
+<!--
+  Editable one-page proposal.
+  Change prices or wording here, then print to PDF at 100% scale on US Letter paper with no margins.
+  To add your name, phone, email, or logo, edit the header, "Next step" band, or footer below.
+  Fonts load from ../public/fonts when this file stays in the project folder.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website Proposal for Local Bakeries and Delis</title>
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url('../public/fonts/fraunces-latin-full-normal.woff2') format('woff2-variations');
+      }
+      @font-face {
+        font-family: 'Manrope';
+        font-style: normal;
+        font-weight: 200 800;
+        font-display: swap;
+        src: url('../public/fonts/manrope-latin-wght-normal.woff2') format('woff2-variations');
+      }
+
+      :root {
+        --ink: #1d1410;
+        --muted: #4f4037;
+        --primary: #b8432c;
+        --primary-dark: #99361f;
+        --olive: #283121;
+        --gold: #f4d196;
+        --cream: #f8f1e7;
+        --paper: #fffdf9;
+        --line: #e3d7c6;
+        --soft-white: #f4ebdd;
+        --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --body: 'Manrope', 'Segoe UI', Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #ded5c8;
+        color: var(--ink);
+        font-family: var(--body);
+        font-weight: 500;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sheet {
+        position: relative;
+        width: 8.5in;
+        height: 11in;
+        margin: 24px auto;
+        padding: 31pt 36pt 25pt;
+        overflow: hidden;
+        background: var(--cream);
+        box-shadow: 0 18px 50px rgba(29, 20, 16, 0.25);
+      }
+
+      .topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 8pt;
+        background: var(--olive);
+      }
+
+      .topbar::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 104pt;
+        height: 8pt;
+        background: var(--gold);
+      }
+
+      .utility {
+        display: flex;
+        justify-content: space-between;
+        gap: 16pt;
+        font-size: 8.2pt;
+        line-height: 1;
+      }
+
+      .utility strong {
+        color: var(--primary-dark);
+        font-weight: 700;
+        letter-spacing: 0.025em;
+      }
+
+      .utility span:last-child {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      h1 {
+        margin: 23pt 0 10pt;
+        color: var(--ink);
+        font-family: var(--display);
+        font-size: 31.5pt;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.06;
+      }
+
+      .lead {
+        max-width: 474pt;
+        margin: 0 0 17pt;
+        color: var(--muted);
+        font-size: 10.4pt;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      .prices {
+        display: grid;
+        grid-template-columns: 342pt 184pt;
+        gap: 14pt;
+        margin: 0 0 21pt;
+      }
+
+      .price-card {
+        height: 123pt;
+        border-radius: 11pt;
+        padding: 15pt 18pt 14pt;
+      }
+
+      .price-card--complete {
+        background: var(--olive);
+        color: var(--paper);
+      }
+
+      .price-card--starter {
+        border: 1pt solid var(--line);
+        background: var(--paper);
+        padding-left: 15pt;
+        padding-right: 15pt;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10pt;
+      }
+
+      .kicker {
+        color: var(--gold);
+        font-size: 8.2pt;
+        font-weight: 800;
+        letter-spacing: 0.055em;
+        line-height: 1.2;
+      }
+
+      .kicker--dark {
+        color: var(--primary-dark);
+        font-size: 7.9pt;
+        letter-spacing: 0.04em;
+      }
+
+      .best-value {
+        color: var(--gold);
+        font-size: 7.6pt;
+        font-weight: 800;
+        letter-spacing: 0.045em;
+        white-space: nowrap;
+      }
+
+      .amount {
+        display: flex;
+        align-items: baseline;
+        gap: 9pt;
+        margin-top: 10pt;
+        line-height: 1;
+      }
+
+      .amount strong {
+        font-family: var(--display);
+        font-size: 34pt;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .amount small {
+        font-size: 9.2pt;
+        font-weight: 600;
+      }
+
+      .price-card--complete .amount small {
+        color: var(--soft-white);
+      }
+
+      .price-card--starter .amount {
+        margin-top: 10pt;
+      }
+
+      .price-card--starter .amount strong {
+        font-size: 25pt;
+      }
+
+      .price-card--starter .amount small {
+        color: var(--muted);
+        font-size: 7.8pt;
+      }
+
+      .monthly {
+        display: flex;
+        align-items: baseline;
+        gap: 12pt;
+        margin-top: 4pt;
+        color: var(--gold);
+        font-size: 12.6pt;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .monthly small {
+        color: var(--soft-white);
+        font-size: 8.4pt;
+        font-weight: 500;
+      }
+
+      .price-card--starter .monthly {
+        display: block;
+        margin-top: 3pt;
+        color: var(--primary-dark);
+        font-size: 9.7pt;
+      }
+
+      .card-note {
+        margin: 5pt 0 0;
+        color: var(--soft-white);
+        font-size: 8.6pt;
+        line-height: 1.3;
+      }
+
+      .price-card--starter .card-note {
+        margin-top: 4pt;
+        color: var(--muted);
+        font-size: 8pt;
+        line-height: 1.28;
+      }
+
+      h2 {
+        margin: 0 0 5pt;
+        color: var(--ink);
+        font-family: var(--display);
+        font-size: 15.6pt;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+      }
+
+      .columns {
+        display: grid;
+        grid-template-columns: 290pt 232pt;
+        gap: 18pt;
+        align-items: start;
+      }
+
+      .subhead {
+        margin: 3pt 0 7pt;
+        color: var(--primary-dark);
+        font-size: 8.1pt;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        line-height: 1.2;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .list li {
+        position: relative;
+        padding-left: 12pt;
+        color: var(--ink);
+        font-size: 9.15pt;
+        line-height: 1.34;
+      }
+
+      .list li + li {
+        margin-top: 5.4pt;
+      }
+
+      .list li::before {
+        content: '';
+        position: absolute;
+        top: 4.4pt;
+        left: 0;
+        width: 3.5pt;
+        height: 3.5pt;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+
+      .care {
+        height: 194pt;
+        padding: 15pt 14pt 14pt;
+        border: 1pt solid var(--line);
+        border-radius: 11pt;
+        background: var(--paper);
+      }
+
+      .care .subhead {
+        margin-top: 0;
+        margin-bottom: 4pt;
+      }
+
+      .care-price {
+        display: flex;
+        align-items: baseline;
+        gap: 6pt;
+        margin: 0 0 8pt;
+        line-height: 1;
+      }
+
+      .care-price strong {
+        font-family: var(--display);
+        font-size: 21pt;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .care-price span {
+        color: var(--muted);
+        font-size: 9.6pt;
+        font-weight: 600;
+      }
+
+      .list--care li {
+        font-size: 8.6pt;
+        line-height: 1.31;
+      }
+
+      .list--care li + li {
+        margin-top: 4.3pt;
+      }
+
+      .list--care li::before {
+        top: 4.1pt;
+      }
+
+      .facts {
+        display: grid;
+        grid-template-columns: 164pt 164pt 192pt;
+        gap: 10pt;
+        margin-top: 40pt;
+      }
+
+      .fact {
+        height: 88pt;
+        padding: 13pt 14pt 12pt;
+        border: 1pt solid var(--line);
+        border-radius: 9pt;
+        background: var(--paper);
+      }
+
+      .fact h3 {
+        margin: 0;
+        color: var(--primary-dark);
+        font-size: 7.9pt;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        line-height: 1.2;
+      }
+
+      .fact strong {
+        display: block;
+        margin-top: 4pt;
+        color: var(--ink);
+        font-size: 11.2pt;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .fact p {
+        margin: 4pt 0 0;
+        color: var(--muted);
+        font-size: 8pt;
+        font-weight: 500;
+        line-height: 1.29;
+      }
+
+      .next {
+        margin-top: 12pt;
+        height: 54pt;
+        padding: 11pt 16pt 10pt;
+        border-radius: 10pt;
+        background: var(--primary);
+        color: var(--paper);
+      }
+
+      .next-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16pt;
+      }
+
+      .next h3 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: 15pt;
+        font-weight: 600;
+        line-height: 1.1;
+      }
+
+      .next-top span {
+        font-size: 8.2pt;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .next p {
+        margin: 4pt 0 0;
+        font-size: 8.5pt;
+        line-height: 1.3;
+      }
+
+      .fine {
+        margin-top: 8pt;
+        color: var(--muted);
+        font-size: 7.1pt;
+        font-weight: 400;
+        line-height: 1.42;
+      }
+
+      .fine p {
+        margin: 0;
+      }
+
+      @page {
+        size: 8.5in 11in;
+        margin: 0;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        .sheet {
+          margin: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <div class="topbar" aria-hidden="true"></div>
+
+      <div class="utility">
+        <strong>Website proposal for local bakeries and delis</strong>
+        <span>One-page proposal</span>
+      </div>
+
+      <h1>A better website for<br />your bakery or deli.</h1>
+      <p class="lead">
+        A custom, mobile-friendly site that takes pickup orders, answers common questions, and keeps your staff organized.
+      </p>
+
+      <section class="prices" aria-label="Pricing">
+        <div class="price-card price-card--complete">
+          <div class="card-top">
+            <span class="kicker">COMPLETE WEBSITE + ONLINE ORDERING</span>
+            <span class="best-value">BEST VALUE</span>
+          </div>
+          <div class="amount"><strong>$4,500</strong><small>one-time setup</small></div>
+          <div class="monthly">+ $249 / month <small>care plan, billed from launch</small></div>
+          <p class="card-note">Everything you need to take pickup orders online, in one package.</p>
+        </div>
+
+        <div class="price-card price-card--starter">
+          <div class="card-top"><span class="kicker kicker--dark">STARTER WEBSITE</span></div>
+          <div class="amount"><strong>$1,800</strong><small>one-time</small></div>
+          <div class="monthly">+ $99 / month care plan</div>
+          <p class="card-note">4 pages, contact form, legal templates. No online ordering.</p>
+        </div>
+      </section>
+
+      <h2>What the Complete package includes</h2>
+      <div class="columns">
+        <div>
+          <p class="subhead">WEBSITE AND ORDERING SYSTEM</p>
+          <ul class="list">
+            <li>Custom Home, About, Services, Contact, and legal pages</li>
+            <li>Online pickup ordering: menu, cart, pickup date and time, and order notes</li>
+            <li>Staff order page with status updates, cancel, and new-order alerts by email or text</li>
+            <li>Mobile-first design with click-to-call, live hours, map, and directions</li>
+            <li>Spam protection, secure staff sign-in, and basic search setup</li>
+            <li>2 revision rounds, launch, and 2 hours of staff training</li>
+          </ul>
+        </div>
+
+        <aside class="care" aria-label="Monthly care plan">
+          <p class="subhead">MONTHLY CARE PLAN</p>
+          <p class="care-price"><strong>$249</strong><span>/ month</span></p>
+          <ul class="list list--care">
+            <li>Hosting, database, SSL security, and uptime checks</li>
+            <li>Security updates and backup checks</li>
+            <li>Order alert checks and 2 hours of content edits each month</li>
+            <li>Email support within 1 business day</li>
+            <li>Domain billed at cost, about $20 per year</li>
+            <li>30 days notice to cancel. No long contract.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <section class="facts" aria-label="Timeline, payment, and exclusions">
+        <div class="fact">
+          <h3>TIMELINE</h3>
+          <strong>2 to 4 weeks</strong>
+          <p>Most sites launch 2 to 4 weeks after I receive your menu, photos, and deposit.</p>
+        </div>
+        <div class="fact">
+          <h3>PAYMENT</h3>
+          <strong>50% / 50%</strong>
+          <p>Half to start. Half at launch. Monthly care plan starts at launch.</p>
+        </div>
+        <div class="fact">
+          <h3>NOT INCLUDED</h3>
+          <strong>Quoted separately</strong>
+          <p>Card payments, extra pages ($350 each), photos, and paid ads. Extra work: $100/hour.</p>
+        </div>
+      </section>
+
+      <section class="next" aria-label="Next step">
+        <div class="next-top">
+          <h3>Next step</h3>
+          <span>Quote valid for 30 days</span>
+        </div>
+        <p>Reply to this email or call to book a 15-minute call. I will send a short agreement and content checklist.</p>
+      </section>
+
+      <footer class="fine">
+        <p>Prices in US dollars. 50% deposit is required to start. Extra work is billed at $100 per hour. Online card payments are not included.</p>
+        <p>Privacy Policy and Terms of Service pages are editable templates and are not legal advice.</p>
+      </footer>
+    </main>
+  </body>
+</html>

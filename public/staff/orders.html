@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEO &amp; Pickup Orders | Luberto’s Bakery &amp; Deli</title>
+    <meta name="description" content="Private staff area for Luberto’s Bakery &amp; Deli pickup orders and page SEO settings." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="canonical" href="https://www.lubertosbakery.com/staff/orders" />
+    <meta property="og:title" content="SEO &amp; Pickup Orders | Luberto’s Bakery &amp; Deli" />
+    <meta property="og:description" content="Private staff area for Luberto’s Bakery &amp; Deli pickup orders and page SEO settings." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.lubertosbakery.com/staff/orders" />
+    <meta property="og:site_name" content="Luberto’s Bakery &amp; Deli" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://www.lubertosbakery.com/share/lubertos-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Luberto’s Bakery &amp; Deli in Pipersville, PA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SEO &amp; Pickup Orders | Luberto’s Bakery &amp; Deli" />
+    <meta name="twitter:description" content="Private staff area for Luberto’s Bakery &amp; Deli pickup orders and page SEO settings." />
+    <meta name="twitter:image" content="https://www.lubertosbakery.com/share/lubertos-share.jpg" />
+    <meta name="twitter:image:alt" content="Luberto’s Bakery &amp; Deli in Pipersville, PA" />
+    <meta name="theme-color" content="#f8f1e7" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="preload" href="/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/staff/staff.css?v=4" />
+  </head>
+  <body>
+    <header class="staff-header">
+      <div class="staff-header__inner">
+        <a class="staff-brand" href="/" aria-label="Luberto’s Bakery and Deli home">
+          <img class="staff-brand__mark" src="/logo-mark.svg" width="42" height="42" alt="Luberto’s Bakery &amp; Deli logo" />
+          <span class="staff-brand__text">
+            <strong>Luberto’s</strong>
+            <span>Pickup orders</span>
+          </span>
+        </a>
+        <div class="staff-header__actions" id="headerActions" hidden>
+          <button class="button button--outline button--sm" id="refreshBtn" type="button">Refresh</button>
+          <button class="button button--ghost button--sm" id="signOutBtn" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="staff-main">
+      <h1 class="visually-hidden">Staff admin</h1>
+
+      <section class="staff-card staff-message" id="loadingView" aria-live="polite">
+        <h2>Checking access…</h2>
+      </section>
+
+      <section class="staff-card staff-message" id="setupView" hidden>
+        <h2>Staff access is not set up yet.</h2>
+        <p>
+          Add a secret named <code>ORDERS_ACCESS_KEY</code> in the Sites panel. Use a long passcode that only staff
+          know. Then reload this page.
+        </p>
+        <p class="staff-hint">
+          Email alerts use <code>RESEND_API_KEY</code>, <code>ORDER_ALERT_EMAIL</code> and
+          <code>ORDER_ALERT_FROM</code>. Text alerts use <code>TWILIO_ACCOUNT_SID</code>,
+          <code>TWILIO_AUTH_TOKEN</code>, <code>TWILIO_FROM_NUMBER</code> and <code>ORDER_ALERT_PHONE</code>.
+          Order security uses <code>TURNSTILE_SITE_KEY</code> and <code>TURNSTILE_SECRET_KEY</code>.
+        </p>
+      </section>
+
+      <section class="staff-card staff-login" id="loginView" hidden>
+        <h2>Pickup orders</h2>
+        <p class="staff-lead">Enter the staff passcode to see new pickup orders, update their status, and edit page SEO settings.</p>
+        <form id="loginForm" novalidate>
+          <label class="staff-field" for="staffKey">
+            <span>Staff passcode</span>
+            <input id="staffKey" name="accessKey" type="password" autocomplete="current-password" required />
+          </label>
+          <p class="staff-error" id="loginError" role="alert" hidden></p>
+          <button class="button button--primary button--full" id="loginBtn" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="adminView" hidden>
+        <div class="admin-tabs" id="adminTabs" role="tablist" aria-label="Staff admin sections">
+          <button
+            class="admin-tab"
+            id="adminTabOrders"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="ordersView"
+            data-admin-tab="orders"
+          >
+            Orders
+          </button>
+          <button
+            class="admin-tab"
+            id="adminTabSeo"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="seoView"
+            data-admin-tab="seo"
+            tabindex="-1"
+          >
+            SEO settings
+          </button>
+        </div>
+
+        <section id="ordersView" role="tabpanel" aria-labelledby="adminTabOrders">
+          <div class="orders-top">
+            <div>
+              <p class="eyebrow">Staff admin</p>
+              <h2>Pickup orders</h2>
+              <p class="orders-updated" id="updatedAt">Loading orders…</p>
+            </div>
+            <div class="alerts-card" id="alertsCard">
+              <span class="alerts-card__label">New order alerts</span>
+              <strong id="alertsSummary">Checking…</strong>
+              <span id="alertsDetail"></span>
+            </div>
+          </div>
+
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter orders"></div>
+          <div class="orders-list" id="ordersList" aria-live="polite"></div>
+        </section>
+
+        <section id="seoView" role="tabpanel" aria-labelledby="adminTabSeo" hidden>
+          <div class="seo-header">
+            <p class="eyebrow">Staff admin</p>
+            <h2>SEO settings</h2>
+            <p class="seo-lead">
+              Edit the browser title, search description and share image for each public page. Changes go live as
+              soon as you save.
+            </p>
+          </div>
+          <div class="seo-list" id="seoList" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="staff-toast" id="staffToast" role="status" aria-live="polite"></div>
+    <script type="module" src="/staff/staff.js"></script>
+  </body>
+</html>
