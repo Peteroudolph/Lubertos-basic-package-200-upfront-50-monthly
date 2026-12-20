@@ -12,4 +12,4 @@ npm run build
 node scripts/build-github-pages.mjs
 ```
 
-The script writes the site to `github-pages-site/`. Publish that folder to the `gh-pages` branch.
+The script writes the static site to `docs/`. GitHub Pages serves the site from the `main` branch, `docs` folder.

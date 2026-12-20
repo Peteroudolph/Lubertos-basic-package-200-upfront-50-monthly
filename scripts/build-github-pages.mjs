@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceDir = path.join(root, 'dist');
-const outDir = path.join(root, 'github-pages-site');
+const outDir = path.join(root, 'docs');
 
 const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1];
 const rawBase = process.env.GITHUB_PAGES_BASE || (repoName ? `/${repoName}/` : '/Lubertos-basic-package-200-upfront-50-monthly/');

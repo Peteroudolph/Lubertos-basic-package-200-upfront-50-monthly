@@ -1,6 +1,5 @@
 node_modules
 dist
-github-pages-site
 .wrangler
 .DS_Store
 *.log
