@@ -31,6 +31,10 @@ The Basic package does not automatically include the advanced management, automa
 
 The $50 monthly fee is for the ongoing hosting and maintenance arrangement agreed with the business. Specific update limits, turnaround times, third-party service costs, and any work outside the included scope should be documented before the service begins. The monthly fee should not be presented as unlimited redesigns, unlimited revisions, or unlimited new functionality.
 
+## Automated checks
+
+A GitHub Actions workflow runs on pushes to `main` and pull requests. It installs the locked dependencies, validates the menu catalog, and runs the production website build. A green workflow confirms those automated checks passed; it does not verify live order processing, payment handling, business approval, or production hosting configuration.
+
 ## Repository and build
 
 This repository contains the website source used for the Basic package and its GitHub Pages preview.
