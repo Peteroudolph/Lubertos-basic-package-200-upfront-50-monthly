@@ -11,12 +11,12 @@ The Basic package is the entry-level website option for Luberto’s Bakery & Del
 ### Package scope
 
 - Custom-branded, responsive website.
-- Up to 10 pages.
+- Up to 10 pages, with the final page list agreed before work begins. The current public preview is primarily a single-page site; additional pages must be built and populated as part of the specific customer delivery.
 - Business information, contact details, hours, location and directions.
 - Menu, bakery, catering and photo-gallery content as supplied and approved by the business.
 - Basic on-page SEO foundations.
 - Hosting and routine site maintenance under the agreed monthly service.
-- Up to 5 GB of website storage.
+- Up to 5 GB of website storage only when the selected production hosting provider and plan support that allowance. The GitHub Pages preview is not a 5 GB production hosting plan.
 - One administrator account where an admin system is configured.
 
 ## Important feature and deployment notes
